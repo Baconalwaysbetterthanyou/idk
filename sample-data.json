@@ -1,0 +1,746 @@
+{
+  "info": "Fallback data for Multi-Item Comparison Dashboard - offline testing support",
+  "lastUpdated": "2024-12-19",
+
+  "sampleData": {
+    "pokemon": {
+      "pikachu": {
+        "id": 25,
+        "name": "pikachu",
+        "height": 4,
+        "weight": 60,
+        "types": [
+          {
+            "type": {
+              "name": "electric"
+            }
+          }
+        ],
+        "sprites": {
+          "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
+        },
+        "stats": [
+          {
+            "stat": {
+              "name": "hp"
+            },
+            "base_stat": 35
+          },
+          {
+            "stat": {
+              "name": "attack"
+            },
+            "base_stat": 55
+          },
+          {
+            "stat": {
+              "name": "defense"
+            },
+            "base_stat": 40
+          },
+          {
+            "stat": {
+              "name": "speed"
+            },
+            "base_stat": 90
+          }
+        ]
+      },
+      "charmander": {
+        "id": 4,
+        "name": "charmander",
+        "height": 6,
+        "weight": 85,
+        "types": [
+          {
+            "type": {
+              "name": "fire"
+            }
+          }
+        ],
+        "sprites": {
+          "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png"
+        },
+        "stats": [
+          {
+            "stat": {
+              "name": "hp"
+            },
+            "base_stat": 39
+          },
+          {
+            "stat": {
+              "name": "attack"
+            },
+            "base_stat": 52
+          },
+          {
+            "stat": {
+              "name": "defense"
+            },
+            "base_stat": 43
+          },
+          {
+            "stat": {
+              "name": "speed"
+            },
+            "base_stat": 65
+          }
+        ]
+      },
+      "squirtle": {
+        "id": 7,
+        "name": "squirtle",
+        "height": 5,
+        "weight": 90,
+        "types": [
+          {
+            "type": {
+              "name": "water"
+            }
+          }
+        ],
+        "sprites": {
+          "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png"
+        },
+        "stats": [
+          {
+            "stat": {
+              "name": "hp"
+            },
+            "base_stat": 44
+          },
+          {
+            "stat": {
+              "name": "attack"
+            },
+            "base_stat": 48
+          },
+          {
+            "stat": {
+              "name": "defense"
+            },
+            "base_stat": 65
+          },
+          {
+            "stat": {
+              "name": "speed"
+            },
+            "base_stat": 43
+          }
+        ]
+      }
+    },
+
+    "starwars": {
+      "luke_skywalker": {
+        "name": "Luke Skywalker",
+        "height": "172",
+        "mass": "77",
+        "hair_color": "blond",
+        "skin_color": "fair",
+        "eye_color": "blue",
+        "birth_year": "19BBY",
+        "gender": "male",
+        "homeworld": "https://swapi.dev/api/planets/1/"
+      },
+      "c3po": {
+        "name": "C-3PO",
+        "height": "167",
+        "mass": "75",
+        "hair_color": "n/a",
+        "skin_color": "gold",
+        "eye_color": "yellow",
+        "birth_year": "112BBY",
+        "gender": "n/a",
+        "homeworld": "https://swapi.dev/api/planets/1/"
+      },
+      "r2d2": {
+        "name": "R2-D2",
+        "height": "96",
+        "mass": "32",
+        "hair_color": "n/a",
+        "skin_color": "white, blue",
+        "eye_color": "red",
+        "birth_year": "33BBY",
+        "gender": "n/a",
+        "homeworld": "https://swapi.dev/api/planets/8/"
+      },
+      "darth_vader": {
+        "name": "Darth Vader",
+        "height": "202",
+        "mass": "136",
+        "hair_color": "none",
+        "skin_color": "white",
+        "eye_color": "yellow",
+        "birth_year": "41.9BBY",
+        "gender": "male",
+        "homeworld": "https://swapi.dev/api/planets/1/"
+      }
+    },
+
+    "weather": {
+      "london": {
+        "name": "London",
+        "sys": {
+          "country": "GB"
+        },
+        "main": {
+          "temp": 15.2,
+          "feels_like": 13.8,
+          "temp_min": 12.1,
+          "temp_max": 18.3,
+          "pressure": 1013,
+          "humidity": 72
+        },
+        "weather": [
+          {
+            "main": "Clouds",
+            "description": "partly cloudy",
+            "icon": "02d"
+          }
+        ],
+        "wind": {
+          "speed": 3.2,
+          "deg": 240
+        }
+      },
+      "paris": {
+        "name": "Paris",
+        "sys": {
+          "country": "FR"
+        },
+        "main": {
+          "temp": 18.5,
+          "feels_like": 16.2,
+          "temp_min": 15.8,
+          "temp_max": 21.1,
+          "pressure": 1015,
+          "humidity": 65
+        },
+        "weather": [
+          {
+            "main": "Clear",
+            "description": "clear sky",
+            "icon": "01d"
+          }
+        ],
+        "wind": {
+          "speed": 2.8,
+          "deg": 180
+        }
+      },
+      "tokyo": {
+        "name": "Tokyo",
+        "sys": {
+          "country": "JP"
+        },
+        "main": {
+          "temp": 22.1,
+          "feels_like": 24.3,
+          "temp_min": 19.5,
+          "temp_max": 25.2,
+          "pressure": 1009,
+          "humidity": 58
+        },
+        "weather": [
+          {
+            "main": "Rain",
+            "description": "light rain",
+            "icon": "10d"
+          }
+        ],
+        "wind": {
+          "speed": 4.1,
+          "deg": 120
+        }
+      },
+      "new_york": {
+        "name": "New York",
+        "sys": {
+          "country": "US"
+        },
+        "main": {
+          "temp": 12.8,
+          "feels_like": 10.4,
+          "temp_min": 8.9,
+          "temp_max": 16.7,
+          "pressure": 1012,
+          "humidity": 68
+        },
+        "weather": [
+          {
+            "main": "Clouds",
+            "description": "overcast clouds",
+            "icon": "04d"
+          }
+        ],
+        "wind": {
+          "speed": 5.2,
+          "deg": 300
+        }
+      }
+    },
+
+    "countries": {
+      "united_states": {
+        "name": {
+          "common": "United States",
+          "official": "United States of America"
+        },
+        "capital": [
+          "Washington, D.C."
+        ],
+        "region": "Americas",
+        "subregion": "North America",
+        "population": 329484123,
+        "area": 9372610,
+        "flags": {
+          "png": "https://flagcdn.com/w320/us.png",
+          "svg": "https://flagcdn.com/us.svg"
+        },
+        "currencies": {
+          "USD": {
+            "name": "United States dollar",
+            "symbol": "$"
+          }
+        },
+        "languages": {
+          "eng": "English"
+        }
+      },
+      "japan": {
+        "name": {
+          "common": "Japan",
+          "official": "Japan"
+        },
+        "capital": [
+          "Tokyo"
+        ],
+        "region": "Asia",
+        "subregion": "Eastern Asia",
+        "population": 125836021,
+        "area": 377930,
+        "flags": {
+          "png": "https://flagcdn.com/w320/jp.png",
+          "svg": "https://flagcdn.com/jp.svg"
+        },
+        "currencies": {
+          "JPY": {
+            "name": "Japanese yen",
+            "symbol": "¥"
+          }
+        },
+        "languages": {
+          "jpn": "Japanese"
+        }
+      },
+      "germany": {
+        "name": {
+          "common": "Germany",
+          "official": "Federal Republic of Germany"
+        },
+        "capital": [
+          "Berlin"
+        ],
+        "region": "Europe",
+        "subregion": "Central Europe",
+        "population": 83240525,
+        "area": 357114,
+        "flags": {
+          "png": "https://flagcdn.com/w320/de.png",
+          "svg": "https://flagcdn.com/de.svg"
+        },
+        "currencies": {
+          "EUR": {
+            "name": "Euro",
+            "symbol": "€"
+          }
+        },
+        "languages": {
+          "deu": "German"
+        }
+      }
+    }
+  },
+
+  "comparisonExamples": {
+    "pokemon": {
+      "starterComparison": [
+        "charmander",
+        "squirtle",
+        "bulbasaur"
+      ],
+      "powerfulTeam": [
+        "charizard",
+        "blastoise",
+        "venusaur",
+        "pikachu"
+      ],
+      "typeVariety": [
+        "pikachu",
+        "charmander",
+        "squirtle",
+        "bulbasaur",
+        "geodude",
+        "abra"
+      ]
+    },
+    "starwars": {
+      "heroes": [
+        1,
+        2,
+        5
+      ],
+      "villains": [
+        4,
+        12,
+        13
+      ],
+      "droids": [
+        2,
+        3
+      ]
+    },
+    "weather": {
+      "europe": [
+        "London",
+        "Paris",
+        "Berlin",
+        "Rome"
+      ],
+      "asia": [
+        "Tokyo",
+        "Seoul",
+        "Beijing",
+        "Bangkok"
+      ],
+      "capitals": [
+        "London",
+        "Paris",
+        "Tokyo",
+        "Washington"
+      ]
+    },
+    "countries": {
+      "largestByArea": [
+        "Russia",
+        "Canada",
+        "United States",
+        "China"
+      ],
+      "mostPopulous": [
+        "China",
+        "India",
+        "United States",
+        "Indonesia"
+      ],
+      "gSevenNations": [
+        "United States",
+        "Japan",
+        "Germany",
+        "United Kingdom",
+        "France",
+        "Italy",
+        "Canada"
+      ]
+    }
+  },
+
+  "battleScenarios": {
+    "pokemon": {
+      "scenarios": [
+        {
+          "name": "Starter Showdown",
+          "description": "Classic starter Pokemon battle",
+          "contestants": [
+            "charmander",
+            "squirtle"
+          ],
+          "metrics": [
+            "attack",
+            "defense",
+            "speed"
+          ]
+        },
+        {
+          "name": "Electric vs Fire",
+          "description": "Type-based battle comparison",
+          "contestants": [
+            "pikachu",
+            "charmander"
+          ],
+          "metrics": [
+            "attack",
+            "speed"
+          ]
+        }
+      ]
+    },
+    "starwars": {
+      "scenarios": [
+        {
+          "name": "Jedi vs Sith",
+          "description": "Light side vs dark side showdown",
+          "contestants": [
+            "Luke Skywalker",
+            "Darth Vader"
+          ],
+          "metrics": [
+            "height",
+            "mass"
+          ]
+        },
+        {
+          "name": "Droid Comparison",
+          "description": "Protocol vs astromech droid",
+          "contestants": [
+            "C-3PO",
+            "R2-D2"
+          ],
+          "metrics": [
+            "height",
+            "mass"
+          ]
+        }
+      ]
+    },
+    "weather": {
+      "scenarios": [
+        {
+          "name": "European Capitals",
+          "description": "Weather battle across Europe",
+          "contestants": [
+            "London",
+            "Paris"
+          ],
+          "metrics": [
+            "temperature",
+            "humidity"
+          ]
+        },
+        {
+          "name": "East vs West",
+          "description": "Transatlantic weather comparison",
+          "contestants": [
+            "New York",
+            "London"
+          ],
+          "metrics": [
+            "temperature",
+            "wind_speed"
+          ]
+        }
+      ]
+    },
+    "countries": {
+      "scenarios": [
+        {
+          "name": "Superpower Comparison",
+          "description": "Major world powers face-off",
+          "contestants": [
+            "United States",
+            "China"
+          ],
+          "metrics": [
+            "population",
+            "area"
+          ]
+        },
+        {
+          "name": "Island Nations",
+          "description": "Island country comparison",
+          "contestants": [
+            "Japan",
+            "United Kingdom"
+          ],
+          "metrics": [
+            "population",
+            "area"
+          ]
+        }
+      ]
+    }
+  },
+
+  "analyticsTemplates": {
+    "pokemonAnalytics": {
+      "statRankings": {
+        "attack": "Find strongest attackers",
+        "defense": "Identify best defenders",
+        "speed": "Rank fastest Pokemon",
+        "hp": "Compare health points"
+      },
+      "typeAnalysis": {
+        "distribution": "Type representation in comparison",
+        "effectiveness": "Type advantage calculations",
+        "balance": "Team composition analysis"
+      },
+      "teamBuilding": {
+        "offense": "Offensive-focused team metrics",
+        "defense": "Defensive strategy analysis",
+        "balanced": "Well-rounded team scoring"
+      }
+    },
+    "weatherAnalytics": {
+      "comfort": {
+        "temperature": "Ideal temperature ranking",
+        "humidity": "Comfort level analysis",
+        "combined": "Overall comfort scoring"
+      },
+      "extremes": {
+        "hottest": "Highest temperature location",
+        "coldest": "Lowest temperature location",
+        "windiest": "Strongest wind speeds"
+      },
+      "travelRecommendations": {
+        "beach": "Best beach weather conditions",
+        "hiking": "Ideal outdoor activity weather",
+        "city": "Perfect city exploration conditions"
+      }
+    }
+  },
+
+  "performanceMetrics": {
+    "apiResponseTimes": {
+      "pokemon": "~200ms average",
+      "starwars": "~150ms average",
+      "weather": "~300ms average (with API key)",
+      "countries": "~250ms average"
+    },
+    "parallelLoadingBenefits": {
+      "sequential": "2000ms for 4 items",
+      "parallel": "400ms for 4 items",
+      "improvement": "80% faster loading"
+    },
+    "optimizationTechniques": [
+      "Promise.all() for concurrent requests",
+      "Request caching to reduce API calls",
+      "Debounced user input to prevent spam",
+      "Virtual scrolling for large datasets",
+      "Lazy loading of images and content"
+    ]
+  },
+
+  "educationalObjectives": {
+    "technical": [
+      "Master asynchronous JavaScript programming",
+      "Understand Promise.all() for parallel operations",
+      "Implement responsive CSS Grid layouts",
+      "Handle diverse API response formats",
+      "Build interactive user interfaces",
+      "Optimize web application performance"
+    ],
+    "practical": [
+      "Compare data from multiple sources",
+      "Make informed decisions using data",
+      "Understand API rate limiting and caching",
+      "Design user-friendly interfaces",
+      "Handle errors gracefully",
+      "Test applications thoroughly"
+    ],
+    "conceptual": [
+      "Data visualization principles",
+      "Comparison methodology design",
+      "User experience optimization",
+      "Performance vs functionality trade-offs",
+      "API design patterns",
+      "Modern web development practices"
+    ]
+  },
+
+  "troubleshootingGuide": {
+    "commonIssues": {
+      "apiErrors": {
+        "symptoms": "Items not loading, error messages",
+        "causes": [
+          "Network connectivity issues",
+          "API rate limiting",
+          "Invalid item names",
+          "CORS restrictions"
+        ],
+        "solutions": [
+          "Check network connection",
+          "Implement request caching",
+          "Validate input data",
+          "Use HTTPS and proper headers"
+        ]
+      },
+      "performanceIssues": {
+        "symptoms": "Slow loading, unresponsive UI",
+        "causes": [
+          "Sequential API requests",
+          "Large DOM manipulations",
+          "Memory leaks",
+          "Inefficient algorithms"
+        ],
+        "solutions": [
+          "Use Promise.all() for parallel requests",
+          "Implement virtual scrolling",
+          "Clean up event listeners",
+          "Optimize comparison algorithms"
+        ]
+      },
+      "uiProblems": {
+        "symptoms": "Layout issues, poor mobile experience",
+        "causes": [
+          "Fixed width layouts",
+          "Missing responsive breakpoints",
+          "Poor touch targets",
+          "Inaccessible components"
+        ],
+        "solutions": [
+          "Use CSS Grid and Flexbox",
+          "Implement mobile-first design",
+          "Ensure adequate touch targets",
+          "Add proper ARIA labels"
+        ]
+      }
+    }
+  },
+
+  "extensionProjects": {
+    "beginner": [
+      {
+        "name": "Favorite Items System",
+        "description": "Allow users to save and recall favorite comparison sets",
+        "estimatedTime": "2-3 hours",
+        "skills": ["localStorage", "JSON serialization", "UI state management"]
+      },
+      {
+        "name": "Comparison History",
+        "description": "Track and display previous comparisons",
+        "estimatedTime": "3-4 hours",
+        "skills": ["data persistence", "history management", "UI navigation"]
+      }
+    ],
+    "intermediate": [
+      {
+        "name": "Custom Battle Algorithms",
+        "description": "Allow users to define custom scoring systems",
+        "estimatedTime": "5-6 hours",
+        "skills": ["algorithm design", "user configuration", "dynamic calculations"]
+      },
+      {
+        "name": "Data Visualization Charts",
+        "description": "Add charts and graphs for visual comparison",
+        "estimatedTime": "6-8 hours",
+        "skills": ["Chart.js integration", "data visualization", "responsive charts"]
+      }
+    ],
+    "advanced": [
+      {
+        "name": "Real-time Collaborative Comparisons",
+        "description": "Multiple users can collaborate on comparisons in real-time",
+        "estimatedTime": "15-20 hours",
+        "skills": ["WebSocket connections", "real-time sync", "collaborative UX"]
+      },
+      {
+        "name": "Machine Learning Predictions",
+        "description": "Use ML to predict battle outcomes and suggest comparisons",
+        "estimatedTime": "20-25 hours",
+        "skills": ["TensorFlow.js", "predictive modeling", "data analysis"]
+      }
+    ]
+  }
+}

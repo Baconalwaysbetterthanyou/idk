@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Item Comparison Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Pokémon Comparison Dashboard</h1>
+            <p>Compare Pokémon stats, types, and abilities using the PokeAPI</p>
+        </header>
+
+        <!-- Comparison Type Selector -->
+        <div class="comparison-selector">
+            <h2>Start Comparing Pokémon</h2>
+            <div class="comparison-options">
+                <div class="comparison-option" style="max-width: 600px; margin: 0 auto;">
+                    <div class="option-icon">🔍</div>
+                    <h3>Pokémon Comparison Tool</h3>
+                    <p>Compare Pokémon stats, types, and abilities</p>
+                    <div class="option-features">
+                        <span class="feature">Base Stats</span>
+                        <span class="feature">Types</span>
+                        <span class="feature">Abilities</span>
+                        <span class="feature">Battle Simulator</span>
+                    </div>
+                    <button onclick="startComparison('pokemon')" class="btn btn-primary">Start Comparing Pokémon</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Dashboard -->
+        <div id="comparisonDashboard" class="comparison-dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h2 id="dashboardTitle">Comparison Dashboard</h2>
+                    <button onclick="closeDashboard()" class="btn btn-outline">← Back to Selection</button>
+                </div>
+                <div class="dashboard-controls">
+                    <div class="add-item-form">
+                        <input type="text" id="itemInput" placeholder="Enter Pokémon name or ID...">
+                        <button onclick="addItem()" class="btn btn-primary">Add Pokémon</button>
+                        <button onclick="loadRandomItem()" class="btn btn-secondary">🎲 Random</button>
+                    </div>
+                    <div class="control-buttons">
+                        <button onclick="clearAllItems()" class="btn btn-warning">Clear All</button>
+                        <button onclick="exportComparison()" class="btn btn-success">💾 Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Grid -->
+            <div id="comparisonGrid" class="comparison-grid">
+                <div class="empty-state">
+                    <div class="empty-icon">�</div>
+                    <h3>Start Comparing Pokémon</h3>
+                    <p>Add Pokémon using the form above to begin comparing their stats and abilities</p>
+                    <div class="quick-start">
+                        <h4>Try these Pokémon:</h4>
+                        <div id="quickStartButtons" class="quick-start-buttons">
+                            <button onclick="addQuickStartItem('pikachu')" class="btn btn-small">Pikachu</button>
+                            <button onclick="addQuickStartItem('charizard')" class="btn btn-small">Charizard</button>
+                            <button onclick="addQuickStartItem('blastoise')" class="btn btn-small">Blastoise</button>
+                            <button onclick="addQuickStartItem('venusaur')" class="btn btn-small">Venusaur</button>
+                            <button onclick="addQuickStartItem('lucario')" class="btn btn-small">Lucario</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Analytics -->
+            <div id="comparisonStats" class="comparison-stats" style="display: none;">
+                <h3>📈 Comparison Insights</h3>
+                <div id="statsContent" class="stats-content">
+                    <!-- Statistics will be populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Head-to-Head Battle Mode -->
+            <div id="battleMode" class="battle-mode" style="display: none;">
+                <h3>⚔️ Head-to-Head Battle</h3>
+                <div class="battle-arena">
+                    <div class="battle-contestant" id="contestant1">
+                        <h4>Select First Contestant</h4>
+                    </div>
+                    <div class="battle-vs">VS</div>
+                    <div class="battle-contestant" id="contestant2">
+                        <h4>Select Second Contestant</h4>
+                    </div>
+                </div>
+                <button onclick="startBattle()" class="btn btn-primary btn-large">Start Battle!</button>
+                <div id="battleResults" class="battle-results"></div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <h3>Loading Comparison Data...</h3>
+                <p id="loadingStatus">Preparing your comparison</p>
+            </div>
+        </div>
+
+        <!-- Tutorial Section -->
+        <div class="tutorial-section">
+            <h2>🎓 How to Use the Pokémon Comparison Tool</h2>
+            <div class="tutorial-grid">
+                <div class="tutorial-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Add Pokémon</h3>
+                        <p>Type a Pokémon name or ID in the search box, or use the quick start buttons</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Compare Stats</h3>
+                        <p>View detailed stats, types, and abilities for each Pokémon side by side</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Battle Mode</h3>
+                        <p>Select two Pokémon for a head-to-head battle comparison</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Export & Share</h3>
+                        <p>Save your Pokémon comparisons and share them with other trainers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Information -->
+        <div class="api-info">
+            <h2>🔗 Powered by PokéAPI</h2>
+            <div class="api-cards" style="justify-content: center;">
+                <div class="api-card" style="max-width: 600px;">
+                    <h3>PokéAPI</h3>
+                    <p>Comprehensive Pokémon data including stats, types, abilities, and more. All Pokémon data is provided by the amazing PokéAPI, a free and open-source RESTful API that serves detailed information about Pokémon from all generations.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="https://pokeapi.co/" target="_blank" class="btn btn-outline">Visit PokéAPI</a>
+                        <a href="https://github.com/PokeAPI/pokeapi" target="_blank" class="btn btn-outline" style="margin-left: 10px;">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Examples -->
+        <div class="code-examples">
+            <h2>💻 Pokémon Comparison Features</h2>
+            <div class="code-tabs">
+                <button class="code-tab active" data-tab="parallel">Fetching Pokémon Data</button>
+                <button class="code-tab" data-tab="comparison">Stat Comparison</button>
+                <button class="code-tab" data-tab="visualization">Battle Logic</button>
+            </div>
+
+            <div class="code-content">
+                <div id="parallel" class="code-panel active">
+                    <h3>Fetching Multiple Pokémon with Promise.all()</h3>
+                    <p>Efficiently load multiple Pokémon data in parallel using the PokéAPI:</p>
+                    <pre><code>async function getMultipleItems(itemNames) {
+  try {
+    console.log(`🔥 Fetching ${itemNames.length} items simultaneously...`);
+
+    // Create array of fetch promises
+    const fetchPromises = itemNames.map(name =>
+      fetch(`${API_BASE}/${name.toLowerCase()}`)
+        .then(response => {
+          if (!response.ok) throw new Error(`${name} not found`);
+          return response.json();
+        })
+    );
+
+    // Wait for all promises to complete
+    const itemData = await Promise.all(fetchPromises);
+
+    console.log('✅ All items loaded successfully!');
+    return itemData;
+
+  } catch (error) {
+    console.error('❌ Failed to fetch items:', error);
+    throw error;
+  }
+}</code></pre>
+                </div>
+
+                <div id="comparison" class="code-panel">
+                    <h3>Pokémon Stat Comparison</h3>
+                    <p>Compare Pokémon stats to find the strongest in each category:</p>
+                    <pre><code>function analyzeComparison(items) {
+  const stats = {
+    count: items.length,
+    categories: {}
+  };
+
+  // Find strongest in each category
+  if (comparisonType === 'pokemon') {
+    const attacks = items.map(p => getStatValue(p, 'attack'));
+    const defenses = items.map(p => getStatValue(p, 'defense'));
+
+    stats.strongest = {
+      attacker: items[attacks.indexOf(Math.max(...attacks))],
+      defender: items[defenses.indexOf(Math.max(...defenses))]
+    };
+  }
+
+  // Calculate averages
+  stats.averages = calculateAverages(items);
+
+  return stats;
+}
+
+function generateInsights(stats) {
+  const insights = [];
+
+  if (stats.strongest) {
+    insights.push(`💪 Strongest attacker: ${stats.strongest.attacker.name}`);
+    insights.push(`🛡️ Best defender: ${stats.strongest.defender.name}`);
+  }
+
+  return insights;
+}</code></pre>
+                </div>
+
+                <div id="visualization" class="code-panel">
+                    <h3>Pokémon Battle Logic</h3>
+                    <p>How we determine the winner in a Pokémon battle:</p>
+                    <pre><code>function renderComparisonGrid(items) {
+  const grid = document.getElementById('comparisonGrid');
+
+  // Create responsive grid
+  grid.style.gridTemplateColumns =
+    `repeat(auto-fit, minmax(300px, 1fr))`;
+
+  grid.innerHTML = items.map((item, index) => `
+    &lt;div class="comparison-card" data-index="${index}"&gt;
+      &lt;div class="card-header"&gt;
+        &lt;h3&gt;${item.name}&lt;/h3&gt;
+        &lt;button onclick="removeItem(${index})" class="remove-btn"&gt;×&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="card-content"&gt;
+        ${generateCardContent(item)}
+      &lt;/div&gt;
+
+      &lt;div class="card-actions"&gt;
+        &lt;button onclick="selectForBattle(${index})"&gt;Select for Battle&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `).join('');
+
+  // Add animation
+  animateCards();
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
